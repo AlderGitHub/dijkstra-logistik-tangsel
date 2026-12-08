@@ -1,0 +1,22 @@
+== UJI KEBENARAN ==
+test_beda_urutan_berbeda_jarak (__main__.TestBruteforce.test_beda_urutan_berbeda_jarak) ... ok
+test_matriks_nyata_dari_dijkstra (__main__.TestBruteforce.test_matriks_nyata_dari_dijkstra) ... ok
+test_tiga_titik (__main__.TestBruteforce.test_tiga_titik) ... ok
+test_total_jarak_benar (__main__.TestBruteforce.test_total_jarak_benar) ... ok
+test_graf_tidak_berarah (__main__.TestDataGraf.test_graf_tidak_berarah) ... ok
+test_semua_ruas_merujuk_simpul_valid (__main__.TestDataGraf.test_semua_ruas_merujuk_simpul_valid) ... ok
+test_tidak_ada_bobot_negatif (__main__.TestDataGraf.test_tidak_ada_bobot_negatif) ... ok
+test_tidak_ada_self_loop (__main__.TestDataGraf.test_tidak_ada_self_loop) ... ok
+test_asal_ke_dirinya_nol (__main__.TestDijkstra.test_asal_ke_dirinya_nol) ... ok
+test_graf_kecil_pilih_jalur_memutar (__main__.TestDijkstra.test_graf_kecil_pilih_jalur_memutar) ... ok
+test_jarak_simetris (__main__.TestDijkstra.test_jarak_simetris) ... ok
+test_jarak_tidak_negatif (__main__.TestDijkstra.test_jarak_tidak_negatif) ... ok
+test_lintasan_benar (__main__.TestDijkstra.test_lintasan_benar) ... ok
+test_segitiga (__main__.TestDijkstra.test_segitiga) ... ok
+test_semua_simpul_terjangkau (__main__.TestDijkstra.test_semua_simpul_terjangkau) ... ok
+test_simpul_tidak_ada_error (__main__.TestDijkstra.test_simpul_tidak_ada_error) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.001s
+
+OK

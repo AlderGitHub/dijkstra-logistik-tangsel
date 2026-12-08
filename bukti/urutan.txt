@@ -1,0 +1,30 @@
+== OPTIMASI URUTAN ==
+================================================================
+  OPTIMASI URUTAN KUNJUNGAN
+================================================================
+  Titik awal : Gudang Hub Ciputat
+  Tujuan     : 6 titik
+
+  Urutan input (apa adanya):
+    Gudang Hub Ciputat -> Ciputat -> Ciputat Timur -> Pondok Aren -> Bintaro Jaya -> Serpong -> BSD City -> Gudang Hub Ciputat
+    Total: 63.48 km
+
+  Urutan optimal:
+    Gudang Hub Ciputat -> Ciputat -> Serpong -> BSD City -> Bintaro Jaya -> Pondok Aren -> Ciputat Timur -> Gudang Hub Ciputat
+    Total: 53.17 km
+
+  Penghematan: 16.2%
+
+
+== BANDING ==
+================================================================
+  PERBANDINGAN JALUR DIJKSTRA
+================================================================
+  Dari               Ke                      Jarak   Ruas
+----------------------------------------------------------------
+  Ciputat            Serpong               18.72 km     3
+  Gudang Hub Ciputat BSD City              24.77 km     5
+  Pondok Aren        Setu                  16.65 km     3
+  Bintaro Jaya       Pamulang              17.25 km     3
+  Ciputat Timur      Serpong Utara         17.34 km     3
+

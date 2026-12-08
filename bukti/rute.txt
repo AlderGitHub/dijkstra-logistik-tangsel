@@ -1,0 +1,50 @@
+== RUTE Ciputat -> BSD City ==
+================================================================
+  Ciputat  ->  BSD City
+================================================================
+  Total jarak : 24.01 km
+  Jumlah ruas : 4
+
+  Rute:
+    1. Ciputat  [N01]
+         |  5.75 km
+    2. Pamulang  [N05]
+         |  6.71 km
+    3. Kademangan  [N19]
+         |  5.40 km
+    4. Rawa Buntu  [N13]
+         |  6.15 km
+    5. BSD City  [N18]
+
+
+== DAFTAR LOKASI ==
+================================================================
+  LOKASI DI TANGERANG SELATAN
+================================================================
+  N00  Gudang Hub Ciputat
+  N01  Ciputat
+  N02  Ciputat Timur
+  N03  Sawah Lama
+  N04  Rempoa
+  N05  Pamulang
+  N06  Pondok Cabe
+  N07  Pondok Aren
+  N08  Bintaro Jaya
+  N09  Jurangmangu
+  N10  Setu
+  N11  Muncul
+  N12  Serpong
+  N13  Rawa Buntu
+  N14  Serpong Utara
+  N15  Alam Sutera
+  N16  Cisauk
+  N17  PUSPIPTEK
+  N18  BSD City
+  N19  Kademangan
+  N20  Parung
+  N21  Situ Gintung
+  N22  Cirendeu
+  N23  Kedaung
+
+  Total: 24 simpul, 44 ruas jalan
+
