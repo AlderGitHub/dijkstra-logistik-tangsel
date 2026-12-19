@@ -1,93 +1,82 @@
-# Dijkstra Logistik Tangerang Selatan
+# Optimasi Rute Pengiriman — D01
 
-Pencarian rute terpendek dan optimasi urutan kunjungan kurir pada graf
-jalan Tangerang Selatan. Graf berisi **24 simpul** dan **44 ruas**
-(88 arah), jarak dalam meter hasil estimasi koordinat landmark.
+Implementasi graf jalan berbobot untuk Tangerang Selatan, algoritma Dijkstra
+untuk jarak terpendek, dan perbandingan tiga strategi tur kurir:
 
-## Cara menjalankan
+1. **Baseline**: urutan tujuan seperti pada `data/deliveries.csv`.
+2. **Nearest Neighbor (NN)**: heuristik greedy, memilih tujuan terdekat berikutnya.
+3. **Held–Karp**: dynamic programming bitmask yang memberi solusi TSP optimal
+   untuk matriks jarak yang digunakan.
+
+## Jalankan
 
 ```bash
-python3 main.py                      # mode interaktif
-python3 main.py rute Ciputat BSD     # rute terpendek antar dua lokasi
-python3 main.py urutan N01 N05 N12   # optimasi urutan kunjungan
-python3 main.py banding              # ringkasan beberapa jalur
-python3 main.py daftar               # daftar semua lokasi
-python3 test_algoritma.py            # 16 unit test
+python3 _bangun_data.py       # bangun ulang CSV data
+python3 main.py --tanpa-grafik # eksperimen tanpa grafik
+python3 main.py                # eksperimen dan grafik PNG
+python3 visualisasi_graf.py    # gambar struktur graf ke bukti/graf_struktur.png
+python3 test_d01.py           # unit test
+python3 main.py rute S15      # rincian rute skenario terbesar
 ```
 
-Nama lokasi tidak harus persis: `bsd`, `BSD`, dan `N18` sama-sama diterima.
-Huruf besar/kecil tidak berpengaruh.
+Grafik opsional memerlukan `matplotlib`. Hasil tabel disimpan pada
+`bukti/hasil.csv`, matriks jarak titik utama pada `bukti/matriks_jarak.csv`,
+grafik metrik pada `bukti/grafik.png`, dan visualisasi struktur simpul/ruas
+pada `bukti/graf_struktur.png`.
 
-## Struktur berkas
+## Data dan batasan sumber
 
-| Berkas | Isi |
-|---|---|
-| `graf.py` | Data 24 simpul + 44 ruas, pembuat graf, pencarian simpul |
-| `dijkstra.py` | Algoritma Dijkstra + rekonstruksi lintasan + matriks jarak |
-| `bruteforce.py` | TSP coba semua permutasi (acuan optimal, n ≤ 9) |
-| `main.py` | Program utama (rute, urutan, banding, daftar, interaktif) |
-| `test_algoritma.py` | 16 unit test |
-| `bukti/` | Keluaran program (test, rute, urutan) |
+`data/nodes.csv` memuat **23 simpul**: 1 gudang (`N00`), 7 simpul persimpangan
+(`P01`–`P07`), dan 15 tujuan (`N01`–`N15`). Graf memiliki 29 ruas tak berarah
+(dibaca dua arah oleh program).
 
-## Algoritma
+- **PDF / Google Maps:** hanya menyediakan tujuh jarak hub-ke-tujuan:
+  N01 Ciputat 3.5 km, N02 Ciputat Timur 3.1 km, N03 Pamulang 5.1 km,
+  N04 Pondok Aren 9.6 km, N05 Setu 11.1 km, N06 Serpong Utara 13.9 km,
+  N07 Serpong 14.7 km. Generator membagi tiap jarak menjadi dua sisi melalui
+  persimpangan; total jalur terpendek hub-ke-tujuan tetap persis sama dengan
+  angka PDF.
+- **Estimasi:** jarak antartujujuan pada koridor dimodelkan dengan faktor
+  `k × haversine` (`k = 1.0394`, RMSE relatif 5.34% terhadap tujuh jarak PDF).
+  Bobot sisi dibatasi oleh ketaksamaan segitiga agar tidak memendekkan jarak
+  terverifikasi hub-ke-tujuan. Ini bukan data jalan/pairwise Google Maps.
+- **Sintetis:** N08–N15 adalah delapan titik uji tambahan berlabel, disambungkan
+  sebagai spur (jalan buntu) dengan panjang manual. Nama dan koordinatnya
+  digunakan untuk eksperimen skala lebih besar, bukan klaim pengukuran aktual.
 
-**Dijkstra** mencari jarak terpendek dari satu titik ke semua titik lain
-memakai priority queue.
+Karena PDF tidak memuat graf jalan atau jarak antartujuan, rute multi-tujuan
+merupakan hasil pada **model graf estimasi/sintetis**, bukan rute jalan nyata.
 
-    Kompleksitas waktu : O((V + E) log V)
-    Kompleksitas ruang : O(V)
+## Skenario dan hasil
 
-Untuk 24 simpul dan 44 ruas, hasilnya praktis seketika.
+Skenario berisi n = 0, 1, 2, 5, 6, 8, 10, 12, dan 15 tujuan. Urutan input
+memakai tujuh tujuan PDF terlebih dahulu, kemudian delapan sintetis. Pada run
+terakhir (lingkungan lokal; waktu dapat berubah):
 
-**Bruteforce** mencoba semua kemungkinan urutan kunjungan untuk mencari
-yang terpendek. Dipakai sebagai pembanding: kalau hasilnya sama dengan
-perhitungan lain, berarti implementasinya benar.
+| Skenario | n | Baseline (m) | NN (m) | Held–Karp (m) | Gap NN | Hemat NN |
+| S00 | 0 | 0 | 0 | 0 | 0.0% | 0.0% |
+| S01 | 1 | 7,000 | 7,000 | 7,000 | 0.0% | 0.0% |
+| S02 | 2 | 8,327 | 8,327 | 8,327 | 0.0% | 0.0% |
+| S05 | 5 | 51,925 | 42,369 | 40,081 | 5.7% | 18.4% |
+| S06 | 6 | 65,259 | 42,369 | 40,341 | 5.0% | 35.1% |
+| S08 | 8 | 78,293 | 46,296 | 42,141 | 9.9% | 40.9% |
+| S10 | 10 | 90,293 | 52,141 | 49,041 | 6.3% | 42.3% |
+| S12 | 12 | 114,593 | 66,841 | 64,543 | 3.6% | 41.7% |
+| S15 | 15 | 149,293 | 101,541 | 92,309 | 10.0% | 32.0% |
 
-    Kompleksitas waktu : O(n!)
+Rata-rata atas skenario n ≥ 1: gap NN 5.1%, penghematan NN 26.3%.
+Held–Karp S15 selesai sekitar 0.4 s pada run validasi terakhir (target ≤ 10 s).
+Waktu benchmark bukan jaminan lintas mesin.
 
-Karena itu bruteforce hanya dipakai sampai 9 titik tujuan.
+S05 dan S06 menghasilkan jarak NN yang sama pada model ini: lintasan S05 dari
+N05 ke N04 melewati N07 dan N06, sehingga saat N06 menjadi tujuan wajib pada
+S06, NN dapat mencatat kunjungan tersebut tanpa memperpanjang tour. Ini sifat
+data dan heuristik, bukan kesalahan hitung.
 
-## Contoh keluaran
+## Struktur utama
 
-```
-$ python3 main.py rute Ciputat BSD
-================================================================
-  Ciputat  ->  BSD City
-================================================================
-  Total jarak : 24.01 km
-  Jumlah ruas : 4
-
-  Rute:
-    1. Ciputat  [N01]
-         |  5.75 km
-    2. Pamulang  [N05]
-         |  6.71 km
-    3. Kademangan  [N19]
-         |  5.40 km
-    4. Rawa Buntu  [N13]
-         |  6.15 km
-    5. BSD City  [N18]
-```
-
-```
-$ python3 test_algoritma.py
-Ran 16 tests in 0.001s
-
-OK
-```
-
-## Catatan data
-
-Jarak dihitung dari koordinat landmark publik memakai rumus haversine,
-lalu dikalikan **1,35** untuk mendekati panjang jalan sebenarnya (jalan
-raya tidak lurus seperti garis udara). Jadi angkanya **estimasi**, bukan
-hasil GPS. Untuk memakai data asli, cukup ganti isi `SIMPUL` dan `RUAS`
-di `graf.py`; sisa program tidak perlu diubah.
-
-## Pengembangan lanjutan
-
-- Heuristik Nearest Neighbor untuk TSP di atas 9 titik (ganti bruteforce).
-- Dynamic Programming bitmask (Held-Karp), O(n²·2ⁿ), optimal sampai n ≈ 20.
-- Bobot ganda (jarak + waktu tempuh) untuk menghindari jam macet.
-- Visualisasi graf dengan `matplotlib` atau `networkx`.
-
+- `dijkstra.py`: pemuatan CSV, validasi graf, Dijkstra, lintasan dan matriks jarak.
+- `tsp.py`: baseline, Nearest Neighbor, Held–Karp.
+- `bruteforce.py`: pembanding eksak untuk kasus kecil.
+- `_bangun_data.py`: generator dataset dengan label sumber.
+- `test_d01.py`: tes unit termasuk ketujuh jarak hub-ke-tujuan PDF.

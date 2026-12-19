@@ -1,0 +1,24 @@
+id,nama,tipe,lat,lon
+N00,Gudang Hub Ciputat,gudang,-6.32381,106.77578
+P01,Ciputat Raya,persimpangan,-6.31701,106.76149
+N01,Ciputat,tujuan,-6.311,106.748
+P02,Cireundeu,persimpangan,-6.31251,106.76749
+N02,Ciputat Timur,tujuan,-6.302,106.76
+P03,Pamulang Raya,persimpangan,-6.33551,106.75649
+N03,Pamulang,tujuan,-6.348,106.738
+P04,Pondok Betung,persimpangan,-6.29951,106.74349
+N04,Pondok Aren,tujuan,-6.276,106.712
+P05,Setu Raya,persimpangan,-6.33151,106.72749
+N05,Setu,tujuan,-6.34,106.68
+P06,Curug,persimpangan,-6.29151,106.71749
+N06,Serpong Utara,tujuan,-6.26,106.66
+P07,Serpong Raya,persimpangan,-6.32151,106.71749
+N07,Serpong,tujuan,-6.32,106.66
+N08,Blok M Ciputat,tujuan,-6.31358,106.75935
+N09,Villa Dago,tujuan,-6.30896,106.76805
+N10,Perum Pamulang Permai,tujuan,-6.33233,106.76027
+N11,Bintaro Sektor 9,tujuan,-6.29958,106.74776
+N12,Bukit Setu Indah,tujuan,-6.33406,106.73033
+N13,Gading Serpong Barat,tujuan,-6.29619,106.71806
+N14,BSD Sektor 7,tujuan,-6.32449,106.71548
+N15,Cilenggang,tujuan,-6.32291,106.71228

@@ -1,22 +1,35 @@
-== UJI KEBENARAN ==
-test_beda_urutan_berbeda_jarak (__main__.TestBruteforce.test_beda_urutan_berbeda_jarak) ... ok
-test_matriks_nyata_dari_dijkstra (__main__.TestBruteforce.test_matriks_nyata_dari_dijkstra) ... ok
-test_tiga_titik (__main__.TestBruteforce.test_tiga_titik) ... ok
-test_total_jarak_benar (__main__.TestBruteforce.test_total_jarak_benar) ... ok
-test_graf_tidak_berarah (__main__.TestDataGraf.test_graf_tidak_berarah) ... ok
-test_semua_ruas_merujuk_simpul_valid (__main__.TestDataGraf.test_semua_ruas_merujuk_simpul_valid) ... ok
-test_tidak_ada_bobot_negatif (__main__.TestDataGraf.test_tidak_ada_bobot_negatif) ... ok
-test_tidak_ada_self_loop (__main__.TestDataGraf.test_tidak_ada_self_loop) ... ok
-test_asal_ke_dirinya_nol (__main__.TestDijkstra.test_asal_ke_dirinya_nol) ... ok
-test_graf_kecil_pilih_jalur_memutar (__main__.TestDijkstra.test_graf_kecil_pilih_jalur_memutar) ... ok
-test_jarak_simetris (__main__.TestDijkstra.test_jarak_simetris) ... ok
-test_jarak_tidak_negatif (__main__.TestDijkstra.test_jarak_tidak_negatif) ... ok
-test_lintasan_benar (__main__.TestDijkstra.test_lintasan_benar) ... ok
-test_segitiga (__main__.TestDijkstra.test_segitiga) ... ok
-test_semua_simpul_terjangkau (__main__.TestDijkstra.test_semua_simpul_terjangkau) ... ok
-test_simpul_tidak_ada_error (__main__.TestDijkstra.test_simpul_tidak_ada_error) ... ok
+test_delapan_tujuan_sintetis_berlabel (__main__.TestDijkstra.test_delapan_tujuan_sintetis_berlabel) ... ok
+test_graf_asli_jumlah_simpul_sesuai_spesifikasi (__main__.TestDijkstra.test_graf_asli_jumlah_simpul_sesuai_spesifikasi) ... ok
+test_graf_asli_terhubung_penuh (__main__.TestDijkstra.test_graf_asli_terhubung_penuh) ... ok
+test_jarak_hub_ke_tujuh_tujuan_pdf_tetap_persis (__main__.TestDijkstra.test_jarak_hub_ke_tujuh_tujuan_pdf_tetap_persis)
+Jalan pintas estimasi tidak boleh mengubah angka sumber PDF. ... ok
+test_jarak_ke_diri_sendiri_nol (__main__.TestDijkstra.test_jarak_ke_diri_sendiri_nol) ... ok
+test_jarak_langsung_dan_lewat_perantara (__main__.TestDijkstra.test_jarak_langsung_dan_lewat_perantara) ... ok
+test_lintasan_memuat_simpul_perantara (__main__.TestDijkstra.test_lintasan_memuat_simpul_perantara) ... ok
+test_matriks_jarak_simetris_dan_diagonal_nol (__main__.TestDijkstra.test_matriks_jarak_simetris_dan_diagonal_nol) ... ok
+test_sisi_dibaca_dua_arah (__main__.TestDijkstra.test_sisi_dibaca_dua_arah) ... ok
+test_bobot_negatif_ditolak (__main__.TestInputTidakValid.test_bobot_negatif_ditolak) ... ok
+test_file_tidak_ada (__main__.TestInputTidakValid.test_file_tidak_ada) ... ok
+test_graf_terputus (__main__.TestInputTidakValid.test_graf_terputus) ... ok
+test_id_ganda (__main__.TestInputTidakValid.test_id_ganda) ... ok
+test_jarak_bukan_angka (__main__.TestInputTidakValid.test_jarak_bukan_angka) ... ok
+test_kolom_kurang (__main__.TestInputTidakValid.test_kolom_kurang) ... ok
+test_matriks_dengan_titik_tidak_ada (__main__.TestInputTidakValid.test_matriks_dengan_titik_tidak_ada) ... ok
+test_simpul_asal_tidak_ada (__main__.TestInputTidakValid.test_simpul_asal_tidak_ada) ... ok
+test_simpul_tidak_dikenal (__main__.TestInputTidakValid.test_simpul_tidak_dikenal) ... ok
+test_tipe_tidak_dikenal (__main__.TestInputTidakValid.test_tipe_tidak_dikenal) ... ok
+test_bruteforce_dan_held_karp_sama_untuk_n_8 (__main__.TestKasusBatas.test_bruteforce_dan_held_karp_sama_untuk_n_8) ... ok
+test_n_dua_dua_tujuan (__main__.TestKasusBatas.test_n_dua_dua_tujuan) ... ok
+test_n_nol_hanya_gudang (__main__.TestKasusBatas.test_n_nol_hanya_gudang) ... ok
+test_n_satu_satu_tujuan (__main__.TestKasusBatas.test_n_satu_satu_tujuan) ... ok
+test_semua_jarak_sama (__main__.TestKasusBatas.test_semua_jarak_sama) ... ok
+test_held_karp_hitungan_manual_3_titik (__main__.TestTSP.test_held_karp_hitungan_manual_3_titik) ... ok
+test_held_karp_sama_bruteforce_kecil (__main__.TestTSP.test_held_karp_sama_bruteforce_kecil) ... ok
+test_nn_tidak_pernah_lebih_baik_dari_optimal (__main__.TestTSP.test_nn_tidak_pernah_lebih_baik_dari_optimal) ... ok
+test_total_sesuai_perhitungan_ulang (__main__.TestTSP.test_total_sesuai_perhitungan_ulang) ... ok
+test_urutan_selalu_mulai_dan_berakhir_di_gudang (__main__.TestTSP.test_urutan_selalu_mulai_dan_berakhir_di_gudang) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.001s
+Ran 29 tests in 0.037s
 
 OK

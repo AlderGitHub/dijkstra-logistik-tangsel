@@ -1,30 +1,15 @@
-== OPTIMASI URUTAN ==
-================================================================
-  OPTIMASI URUTAN KUNJUNGAN
-================================================================
-  Titik awal : Gudang Hub Ciputat
-  Tujuan     : 6 titik
+== PERBANDINGAN RUTE — S15 ==
+Dataset: model graf estimasi + 8 tujuan sintetis; bukan rute jalan nyata.
+Gudang: Gudang Hub Ciputat | Tujuan: 15
 
-  Urutan input (apa adanya):
-    Gudang Hub Ciputat -> Ciputat -> Ciputat Timur -> Pondok Aren -> Bintaro Jaya -> Serpong -> BSD City -> Gudang Hub Ciputat
-    Total: 63.48 km
+Baseline: 149.293 km
+Gudang Hub Ciputat -> Ciputat -> Ciputat Timur -> Pamulang -> Pondok Aren -> Setu -> Serpong Utara -> Serpong -> Blok M Ciputat -> Villa Dago -> Perum Pamulang Permai -> Bintaro Sektor 9 -> Bukit Setu Indah -> Gading Serpong Barat -> BSD Sektor 7 -> Cilenggang -> Gudang Hub Ciputat
 
-  Urutan optimal:
-    Gudang Hub Ciputat -> Ciputat -> Serpong -> BSD City -> Bintaro Jaya -> Pondok Aren -> Ciputat Timur -> Gudang Hub Ciputat
-    Total: 53.17 km
+Nearest Neighbor: 101.541 km
+Gudang Hub Ciputat -> Villa Dago -> Ciputat Timur -> Ciputat -> Blok M Ciputat -> Perum Pamulang Permai -> Pamulang -> Setu -> Serpong -> Serpong Utara -> Pondok Aren -> Bintaro Sektor 9 -> Bukit Setu Indah -> Gading Serpong Barat -> BSD Sektor 7 -> Cilenggang -> Gudang Hub Ciputat
 
-  Penghematan: 16.2%
+Held-Karp optimal: 92.309 km
+Gudang Hub Ciputat -> Cilenggang -> BSD Sektor 7 -> Serpong -> Setu -> Bukit Setu Indah -> Gading Serpong Barat -> Serpong Utara -> Pondok Aren -> Bintaro Sektor 9 -> Perum Pamulang Permai -> Pamulang -> Ciputat -> Ciputat Timur -> Villa Dago -> Blok M Ciputat -> Gudang Hub Ciputat
 
-
-== BANDING ==
-================================================================
-  PERBANDINGAN JALUR DIJKSTRA
-================================================================
-  Dari               Ke                      Jarak   Ruas
-----------------------------------------------------------------
-  Ciputat            Serpong               18.72 km     3
-  Gudang Hub Ciputat BSD City              24.77 km     5
-  Pondok Aren        Setu                  16.65 km     3
-  Bintaro Jaya       Pamulang              17.25 km     3
-  Ciputat Timur      Serpong Utara         17.34 km     3
-
+Penghematan NN terhadap baseline: 32.0%
+Gap NN terhadap Held-Karp: 10.0%

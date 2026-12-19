@@ -1,50 +1,40 @@
-== RUTE Ciputat -> BSD City ==
-================================================================
-  Ciputat  ->  BSD City
-================================================================
-  Total jarak : 24.01 km
-  Jumlah ruas : 4
 
-  Rute:
-    1. Ciputat  [N01]
-         |  5.75 km
-    2. Pamulang  [N05]
-         |  6.71 km
-    3. Kademangan  [N19]
-         |  5.40 km
-    4. Rawa Buntu  [N13]
-         |  6.15 km
-    5. BSD City  [N18]
+Skenario S15 (n=15)
+Gudang: N00 - Gudang Hub Ciputat
 
+Nearest Neighbor: 101.54 km
+   1. Gudang Hub Ciputat -> Cireundeu -> Villa Dago  (2.35 km)
+   2. Villa Dago -> Cireundeu -> Ciputat Timur  (2.35 km)
+   3. Ciputat Timur -> Ciputat  (1.73 km)
+   4. Ciputat -> Ciputat Raya -> Blok M Ciputat  (2.65 km)
+   5. Blok M Ciputat -> Ciputat Raya -> Gudang Hub Ciputat -> Pamulang Raya -> Perum Pamulang Permai  (6.30 km)
+   6. Perum Pamulang Permai -> Pamulang Raya -> Pamulang  (3.65 km)
+   7. Pamulang -> Setu  (6.73 km)
+   8. Setu -> Serpong  (3.60 km)
+   9. Serpong -> Serpong Utara  (6.93 km)
+   10. Serpong Utara -> Pondok Aren  (6.25 km)
+   11. Pondok Aren -> Pondok Betung -> Bintaro Sektor 9  (5.75 km)
+   12. Bintaro Sektor 9 -> Pondok Betung -> Gudang Hub Ciputat -> Setu Raya -> Bukit Setu Indah  (12.15 km)
+   13. Bukit Setu Indah -> Setu Raya -> Gudang Hub Ciputat -> Curug -> Gading Serpong Barat  (14.40 km)
+   14. Gading Serpong Barat -> Curug -> Gudang Hub Ciputat -> Serpong Raya -> BSD Sektor 7  (16.15 km)
+   15. BSD Sektor 7 -> Serpong Raya -> Cilenggang  (2.00 km)
+   16. Cilenggang -> Serpong Raya -> Gudang Hub Ciputat  (8.55 km)
 
-== DAFTAR LOKASI ==
-================================================================
-  LOKASI DI TANGERANG SELATAN
-================================================================
-  N00  Gudang Hub Ciputat
-  N01  Ciputat
-  N02  Ciputat Timur
-  N03  Sawah Lama
-  N04  Rempoa
-  N05  Pamulang
-  N06  Pondok Cabe
-  N07  Pondok Aren
-  N08  Bintaro Jaya
-  N09  Jurangmangu
-  N10  Setu
-  N11  Muncul
-  N12  Serpong
-  N13  Rawa Buntu
-  N14  Serpong Utara
-  N15  Alam Sutera
-  N16  Cisauk
-  N17  PUSPIPTEK
-  N18  BSD City
-  N19  Kademangan
-  N20  Parung
-  N21  Situ Gintung
-  N22  Cirendeu
-  N23  Kedaung
-
-  Total: 24 simpul, 44 ruas jalan
+Held-Karp (optimal): 92.31 km
+   1. Gudang Hub Ciputat -> Serpong Raya -> Cilenggang  (8.55 km)
+   2. Cilenggang -> Serpong Raya -> BSD Sektor 7  (2.00 km)
+   3. BSD Sektor 7 -> Serpong Raya -> Serpong  (8.15 km)
+   4. Serpong -> Setu  (3.60 km)
+   5. Setu -> Setu Raya -> Bukit Setu Indah  (6.40 km)
+   6. Bukit Setu Indah -> Setu Raya -> Gudang Hub Ciputat -> Curug -> Gading Serpong Barat  (14.40 km)
+   7. Gading Serpong Barat -> Curug -> Serpong Utara  (8.00 km)
+   8. Serpong Utara -> Pondok Aren  (6.25 km)
+   9. Pondok Aren -> Pondok Betung -> Bintaro Sektor 9  (5.75 km)
+   10. Bintaro Sektor 9 -> Pondok Betung -> Gudang Hub Ciputat -> Pamulang Raya -> Perum Pamulang Permai  (9.40 km)
+   11. Perum Pamulang Permai -> Pamulang Raya -> Pamulang  (3.65 km)
+   12. Pamulang -> Ciputat  (4.43 km)
+   13. Ciputat -> Ciputat Timur  (1.73 km)
+   14. Ciputat Timur -> Cireundeu -> Villa Dago  (2.35 km)
+   15. Villa Dago -> Cireundeu -> Gudang Hub Ciputat -> Ciputat Raya -> Blok M Ciputat  (5.00 km)
+   16. Blok M Ciputat -> Ciputat Raya -> Gudang Hub Ciputat  (2.65 km)
 
