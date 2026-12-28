@@ -14,6 +14,7 @@ Sumber jarak:
 
 Setiap baris edges.csv punya kolom `sumber` agar asal angkanya jelas.
 """
+import csv
 import math
 import os
 
@@ -154,14 +155,14 @@ folder_data = os.path.join(AKAR, "data")
 os.makedirs(folder_data, exist_ok=True)
 
 with open(os.path.join(folder_data, "nodes.csv"), "w", encoding="utf-8", newline="") as f:
-    f.write("id,nama,tipe,lat,lon\n")
-    for s in simpul:
-        f.write(",".join(str(x) for x in s) + "\n")
+    penulis = csv.writer(f, lineterminator="\n")
+    penulis.writerow(["id", "nama", "tipe", "lat", "lon"])
+    penulis.writerows(simpul)
 
 with open(os.path.join(folder_data, "edges.csv"), "w", encoding="utf-8", newline="") as f:
-    f.write("asal,tujuan,jarak_meter,sumber\n")
-    for a, b, meter, sumber in sisi:
-        f.write(f"{a},{b},{meter},{sumber}\n")
+    penulis = csv.writer(f, lineterminator="\n")
+    penulis.writerow(["asal", "tujuan", "jarak_meter", "sumber"])
+    penulis.writerows(sisi)
 
 # --- skenario: uji batas n=0,1,2 lalu eksperimen utama sampai n=15 ---
 # URUT = urutan pesanan masuk apa adanya: 7 tujuan diambil berurutan sesuai
@@ -183,9 +184,10 @@ skenario = [
     ("S15", URUT[:15]),
 ]
 with open(os.path.join(folder_data, "deliveries.csv"), "w", encoding="utf-8", newline="") as f:
-    f.write("scenario,gudang,tujuan\n")
+    penulis = csv.writer(f, lineterminator="\n")
+    penulis.writerow(["scenario", "gudang", "tujuan"])
     for kode, tujuan in skenario:
-        f.write(f"{kode},N00,{';'.join(tujuan)}\n")
+        penulis.writerow([kode, "N00", ";".join(tujuan)])
 
 print(f"nodes.csv      : {len(simpul)} simpul")
 print(f"edges.csv      : {len(sisi)} sisi (dibaca dua arah -> {len(sisi) * 2} berarah)")

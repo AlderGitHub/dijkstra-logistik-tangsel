@@ -12,6 +12,7 @@ Kelas Graph:
 
 import csv
 import heapq
+import math
 import os
 
 FOLDER_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -79,6 +80,8 @@ class Graph:
                 jarak = float(baris["jarak_meter"])
             except (TypeError, ValueError):
                 raise InputError(f"jarak_meter bukan angka pada sisi {a}-{b}")
+            if not math.isfinite(jarak):
+                raise InputError(f"Bobot harus finite pada sisi {a}-{b}")
             if jarak < 0:
                 raise InputError(f"Bobot negatif pada sisi {a}-{b} (Dijkstra butuh >= 0)")
             lama = g.adj[a].get(b)
@@ -171,6 +174,8 @@ class Graph:
             matriks[i][j] = jarak meter
             jalur[(i, j)] = daftar simpul lintasan
         """
+        if len(set(titik)) != len(titik):
+            raise InputError("Daftar titik mengandung simpul duplikat")
         for t in titik:
             if t not in self.adj:
                 raise InputError(f"Titik tidak ada di graf: {t}")

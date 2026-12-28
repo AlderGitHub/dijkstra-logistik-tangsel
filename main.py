@@ -63,6 +63,12 @@ def jalankan_skenario(g, skenario):
     titik = [skenario["gudang"]] + skenario["tujuan"]
     n = len(skenario["tujuan"])
 
+    if g.tipe[titik[0]] != "gudang":
+        raise InputError(f"Titik awal harus gudang: {titik[0]}")
+    for tujuan in titik[1:]:
+        if g.tipe[tujuan] != "tujuan":
+            raise InputError(f"Titik layanan harus bertipe tujuan: {tujuan}")
+
     matriks, _ = g.matriks_jarak(titik)
 
     _, total_baseline, waktu_baseline = tsp.ukur(tsp.baseline, matriks)

@@ -1,0 +1,12 @@
+{
+  "python": "3.12.5",
+  "implementation": "CPython",
+  "os": "Darwin 24.3.0",
+  "cpu": "arm",
+  "logical_cpus": 8,
+  "seed": 20261221,
+  "repeat_e1": 30,
+  "repeat_e3": 10,
+  "repeat_e4": 10,
+  "timer": "time.perf_counter"
+}

@@ -229,6 +229,12 @@ class TestInputTidakValid(unittest.TestCase):
             buat_graf("A,Gudang,gudang\nB,Pos1,tujuan\n", "A,B,-50\n")
         self.assertIn("negatif", str(ctx.exception).lower())
 
+    def test_bobot_nan_dan_infinity_ditolak(self):
+        for nilai in ("NaN", "inf", "-inf"):
+            with self.subTest(nilai=nilai):
+                with self.assertRaises(InputError):
+                    buat_graf("A,Gudang,gudang\nB,Pos1,tujuan\n", f"A,B,{nilai}\n")
+
     def test_simpul_tidak_dikenal(self):
         with self.assertRaises(InputError) as ctx:
             buat_graf("A,Gudang,gudang\n", "A,Z,100\n")
@@ -263,6 +269,25 @@ class TestInputTidakValid(unittest.TestCase):
         g = buat_graf("A,Gudang,gudang\nB,Pos1,tujuan\n", "A,B,100\n")
         with self.assertRaises(InputError):
             g.matriks_jarak(["A", "Z"])
+
+    def test_matriks_menolak_tujuan_duplikat(self):
+        g = buat_graf("A,Gudang,gudang\nB,Pos1,tujuan\n", "A,B,100\n")
+        with self.assertRaisesRegex(InputError, "duplikat"):
+            g.matriks_jarak(["A", "B", "B"])
+
+    def test_matriks_menolak_simpul_persimpangan(self):
+        g = buat_graf(
+            "A,Gudang,gudang\nB,Pos1,tujuan\nC,Simpang,persimpangan\n",
+            "A,C,50\nC,B,50\n",
+        )
+        from main import jalankan_skenario
+        with self.assertRaisesRegex(InputError, "tujuan"):
+            jalankan_skenario(g, {"gudang": "A", "tujuan": ["C"]})
+
+    def test_nearest_neighbor_tie_break_dengan_indeks_terkecil(self):
+        m = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+        urutan, _ = tsp.nearest_neighbor(m)
+        self.assertEqual(urutan, [0, 1, 2, 0])
 
 
 if __name__ == "__main__":

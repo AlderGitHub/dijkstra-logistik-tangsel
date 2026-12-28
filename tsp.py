@@ -38,7 +38,10 @@ def baseline(matriks):
 # 2. NEAREST NEIGHBOR - Greedy
 # ---------------------------------------------------------------------------
 def nearest_neighbor(matriks):
-    """Selalu ke titik terdekat yang belum dikunjungi. O(n^2)."""
+    """Pilih tetangga terdekat; seri jarak dipecahkan dengan indeks terkecil.
+
+    Tie-breaking deterministik mengikuti urutan kolom matriks. Kompleksitas O(n^2).
+    """
     n = len(matriks)
     if n <= 1:
         return [0], 0.0
@@ -48,7 +51,7 @@ def nearest_neighbor(matriks):
     sekarang = 0
 
     while belum:
-        berikut = min(belum, key=lambda j: matriks[sekarang][j])
+        berikut = min(belum, key=lambda j: (matriks[sekarang][j], j))
         urutan.append(berikut)
         belum.remove(berikut)
         sekarang = berikut
